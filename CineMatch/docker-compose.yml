@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: cinematch-db
+    environment:
+      POSTGRES_DB: cinematch
+      POSTGRES_USER: cinematch
+      POSTGRES_PASSWORD: cinematch123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - cinematch-network
+
+  backend:
+    build: .
+    container_name: cinematch-backend
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cinematch
+      SPRING_DATASOURCE_USERNAME: cinematch
+      SPRING_DATASOURCE_PASSWORD: cinematch123
+    networks:
+      - cinematch-network
+
+  frontend:
+    image: nginx:alpine
+    container_name: cinematch-frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+    networks:
+      - cinematch-network
+
+volumes:
+  postgres_data:
+
+networks:
+  cinematch-network:
+    driver: bridge

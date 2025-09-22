@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # Aplicação CineMatch (assumindo que existe)
+  cinematch-app:
+    image: cinematch:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - DATABASE_URL=jdbc:postgresql://postgres:5432/cinematch
+      - DATABASE_USERNAME=cinematch
+      - DATABASE_PASSWORD=cinematch123
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - cinematch-network
+
+  # Banco de dados PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: cinematch
+      POSTGRES_USER: cinematch
+      POSTGRES_PASSWORD: cinematch123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cinematch -d cinematch"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - cinematch-network
+
+  # Testes automatizados
+  robot-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - FRONTEND_URL=http://cinematch-app:8080
+      - API_URL=http://cinematch-app:8080/api
+      - ROBOT_OPTIONS=--outputdir results
+    depends_on:
+      cinematch-app:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./robot-tests/results:/app/robot-tests/results
+      - ./screenshots:/app/screenshots
+    networks:
+      - cinematch-network
+    profiles:
+      - testing
+
+volumes:
+  postgres_data:
+
+networks:
+  cinematch-network:
+    driver: bridge

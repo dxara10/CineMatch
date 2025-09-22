@@ -1,0 +1,6 @@
+# Este arquivo mantém a pasta screenshots no Git
+# Adicione seus screenshots seguindo a estrutura:
+# - bugs/ - Screenshots de bugs
+# - tests/ - Screenshots de testes
+# - interface/ - Screenshots da UI
+# - api/ - Screenshots de API/Postman

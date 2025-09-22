@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineMatch - Catálogo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="logo">🎬 CineMatch</h1>
+  </header>
+
+  <main class="container">
+    <h2>Encontre seu Próximo Filme</h2>
+    <p class="subtitle">Procure por filmes ou receba recomendações baseadas nas suas avaliações.</p>
+
+    <section class="filters">
+      <input type="text" id="searchTitle" placeholder="Digite o título do filme">
+      <select id="genreFilter">
+        <option value="">Todos os Gêneros</option>
+      </select>
+      <select id="yearFilter">
+        <option value="">Todos os Anos</option>
+      </select>
+      <button onclick="searchMovies()">Buscar</button>
+    </section>
+
+    <h3>Catálogo de Filmes</h3>
+    <section class="movie-list grid" id="movieList">
+      <!-- Filmes serão carregados aqui -->
+    </section>
+
+    <div class="pagination" id="pagination">
+      <!-- Paginação será implementada aqui -->
+    </div>
+
+    <div class="actions">
+      <button class="btn" onclick="clearRatings()">↩ Desfazer Avaliações</button>
+      <button class="btn primary" onclick="getRecommendations()">🎬 Ver Recomendações</button>
+    </div>
+
+    <div id="ratingsCount" class="ratings-info">
+      Avaliações: <span id="count">0</span>/5 (mínimo para recomendações)
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

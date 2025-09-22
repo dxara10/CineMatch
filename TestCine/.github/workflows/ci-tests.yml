@@ -1,0 +1,132 @@
+name: CI - Automated Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 6 * * *'
+
+jobs:
+  api-tests:
+    name: API Tests
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: cinematch
+          POSTGRES_USER: cinematch
+          POSTGRES_PASSWORD: cinematch123
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        cd robot-tests
+        pip install -r requirements.txt
+
+    - name: Run API Tests
+      run: |
+        cd robot-tests
+        robot --outputdir results/api --include api test_suites/api_tests.robot
+
+    - name: Upload API Test Results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: api-test-results
+        path: robot-tests/results/api/
+
+  e2e-tests:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+    needs: api-tests
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install dependencies
+      run: |
+        cd robot-tests
+        pip install -r requirements.txt
+
+    - name: Install Playwright browsers
+      run: |
+        playwright install chromium
+        playwright install-deps chromium
+
+    - name: Start application
+      run: |
+        docker-compose up -d cinematch-app postgres
+        sleep 30
+
+    - name: Run E2E Tests
+      run: |
+        cd robot-tests
+        robot --outputdir results/e2e --include e2e test_suites/e2e_tests.robot
+
+    - name: Upload E2E Test Results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: e2e-test-results
+        path: robot-tests/results/e2e/
+
+    - name: Stop Docker Compose
+      if: always()
+      run: docker-compose down
+
+  test-report:
+    name: Generate Test Report
+    runs-on: ubuntu-latest
+    needs: [api-tests, e2e-tests]
+    if: always()
+    
+    steps:
+    - name: Download all test results
+      uses: actions/download-artifact@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Install Robot Framework
+      run: pip install robotframework
+
+    - name: Merge test results
+      run: |
+        mkdir -p consolidated-results
+        rebot --outputdir consolidated-results \
+              api-test-results/*.xml \
+              e2e-test-results/*.xml || true
+
+    - name: Upload Consolidated Report
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: consolidated-test-report
+        path: consolidated-results/

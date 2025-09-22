@@ -1,0 +1,954 @@
+{
+	"info": {
+		"_postman_id": "b40297f7-78d1-436a-9e14-41b55097e05f",
+		"name": "CineMatch",
+		"description": "# 🚀 Get started here\n\nThis template guides you through CRUD operations (GET, POST, PUT, DELETE), variables, and tests.\n\n## 🔖 **How to use this template**\n\n#### **Step 1: Send requests**\n\nRESTful APIs allow you to perform CRUD operations using the POST, GET, PUT, and DELETE HTTP methods.\n\nThis collection contains each of these [request](https://learning.postman.com/docs/sending-requests/requests/) types. Open each request and click \"Send\" to see what happens.\n\n#### **Step 2: View responses**\n\nObserve the response tab for status code (200 OK), response time, and size.\n\n#### **Step 3: Send new Body data**\n\nUpdate or add new data in \"Body\" in the POST request. Typically, Body data is also used in PUT request.\n\n```\n{\n    \"name\": \"Add your name in the body\"\n}\n\n ```\n\n#### **Step 4: Update the variable**\n\nVariables enable you to store and reuse values in Postman. We have created a [variable](https://learning.postman.com/docs/sending-requests/variables/) called `base_url` with the sample request [https://postman-api-learner.glitch.me](https://postman-api-learner.glitch.me). Replace it with your API endpoint to customize this collection.\n\n#### **Step 5: Add tests in the \"Scripts\" tab**\n\nAdding tests to your requests can help you confirm that your API is working as expected. You can write test scripts in JavaScript and view the output in the \"Test Results\" tab.\n\n<img src=\"https://content.pstmn.io/fa30ea0a-373d-4545-a668-e7b283cca343/aW1hZ2UucG5n\" alt=\"\" height=\"1530\" width=\"2162\">\n\n## 💪 Pro tips\n\n- Use folders to group related requests and organize the collection.\n    \n- Add more [scripts](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/) to verify if the API works as expected and execute workflows.\n    \n\n## 💡Related templates\n\n[API testing basics](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9a37a28-055b-49cd-8c7e-97494a21eb54&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[API documentation](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9c28f47-1253-44af-a2f3-20dce4da1f18&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[Authorization methods](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=31a9a6ed-4cdf-4ced-984c-d12c9aec1c27&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44548171",
+		"_collection_link": "https://www.postman.com/douglas-3367329/workspace/cinematch/collection/44548171-b40297f7-78d1-436a-9e14-41b55097e05f?action=share&source=collection_link&creator=44548171"
+	},
+	"item": [
+		{
+			"name": "Recommendations",
+			"item": [
+				{
+					"name": "Filmes Recomendados",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 1,\n  \"nome\": \"A Origem\",\n  \"genero\": \"Ficção Científica\",\n  \"ano\": 2010,\n  \"nota\": 4.8,\n  \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg\",\n  \"userRating\": 5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/recommendations",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"recommendations"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "New Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": 1,\n  \"nome\": \"A Origem\",\n  \"genero\": \"Ficção Científica\",\n  \"ano\": 2010,\n  \"nota\": 4.8,\n  \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg\",\n  \"userRating\": 5\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/recommendations",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"recommendations"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 21:52:57 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 28,\n        \"nome\": \"O Rei Leão\",\n        \"genero\": \"Animação\",\n        \"ano\": 1994,\n        \"nota\": 4.7,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 29,\n        \"nome\": \"Up: Altas Aventuras\",\n        \"genero\": \"Animação\",\n        \"ano\": 2009,\n        \"nota\": 4.6,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/vpbaStTMt8qqXaEgnOR3Es2MNcb.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 25,\n        \"nome\": \"Toy Story\",\n        \"genero\": \"Animação\",\n        \"ano\": 1995,\n        \"nota\": 4.5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 10,\n        \"nome\": \"Um Sonho de Liberdade\",\n        \"genero\": \"Drama\",\n        \"ano\": 1994,\n        \"nota\": 4.9,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 19,\n        \"nome\": \"Corra!\",\n        \"genero\": \"Terror\",\n        \"ano\": 2017,\n        \"nota\": 4.3,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/rkAkxQHaQzoTpYln0k8Y4xSCPRM.jpg\",\n        \"userRating\": null\n    }\n]"
+						},
+						{
+							"name": "Filmes Recomendados cenario negativo",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": 1,\n  \"nome\": \"A Origem\",\n  \"genero\": \"Ficção Científica\",\n  \"ano\": 2010,\n  \"nota\": 4.8,\n  \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg\",\n  \"userRating\": 5\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/recommendations",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"recommendations"
+									]
+								}
+							},
+							"status": "Bad Request",
+							"code": 400,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain;charset=UTF-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "70"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 22:47:00 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								}
+							],
+							"cookie": [],
+							"body": "Você precisa avaliar pelo menos 5 filmes para receber recomendações"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Movies",
+			"item": [
+				{
+					"name": "Todos os Filmes",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": 1,\n  \"nome\": \"A Origem\",\n  \"genero\": \"Ficção Científica\",\n  \"ano\": 2010,\n  \"nota\": 4.8,\n  \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg\",\n  \"userRating\": 5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/movies",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "New Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"id\": 1,\n  \"nome\": \"A Origem\",\n  \"genero\": \"Ficção Científica\",\n  \"ano\": 2010,\n  \"nota\": 4.8,\n  \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg\",\n  \"userRating\": 5\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 21:58:13 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"nome\": \"A Origem\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2010,\n        \"nota\": 4.8,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg\",\n        \"userRating\": 4\n    },\n    {\n        \"id\": 2,\n        \"nome\": \"Matrix\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 1999,\n        \"nota\": 4.7,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 3,\n        \"nome\": \"Blade Runner 2049\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2017,\n        \"nota\": 4.3,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 4,\n        \"nome\": \"Interestelar\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2014,\n        \"nota\": 4.6,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 5,\n        \"nome\": \"A Chegada\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2016,\n        \"nota\": 4.2,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/yIksMUKrUibHHVkkcEDRZs83sSt.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 6,\n        \"nome\": \"Ex Machina: Instinto Artificial\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2015,\n        \"nota\": 4.1,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/btTdmkgIvOi0FFip1sPuZI2oQG6.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 7,\n        \"nome\": \"O Poderoso Chefão\",\n        \"genero\": \"Drama\",\n        \"ano\": 1972,\n        \"nota\": 5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/3bhkrj58Vtu7enYsRolD1fZdja1.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 8,\n        \"nome\": \"A Lista de Schindler\",\n        \"genero\": \"Drama\",\n        \"ano\": 1993,\n        \"nota\": 4.9,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg\",\n        \"userRating\": 4\n    },\n    {\n        \"id\": 9,\n        \"nome\": \"Forrest Gump: O Contador de Histórias\",\n        \"genero\": \"Drama\",\n        \"ano\": 1994,\n        \"nota\": 4.5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/saHP97rTPS5eLmrLQEcANmKrsFl.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 10,\n        \"nome\": \"Um Sonho de Liberdade\",\n        \"genero\": \"Drama\",\n        \"ano\": 1994,\n        \"nota\": 4.9,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 11,\n        \"nome\": \"Clube da Luta\",\n        \"genero\": \"Drama\",\n        \"ano\": 1999,\n        \"nota\": 4.4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 12,\n        \"nome\": \"Parasita\",\n        \"genero\": \"Drama\",\n        \"ano\": 2019,\n        \"nota\": 4.8,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 13,\n        \"nome\": \"Batman: O Cavaleiro das Trevas\",\n        \"genero\": \"Ação\",\n        \"ano\": 2008,\n        \"nota\": 4.9,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/qJ2tW6WMUDux911r6m7haRef0WH.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 14,\n        \"nome\": \"Mad Max: Estrada da Fúria\",\n        \"genero\": \"Ação\",\n        \"ano\": 2015,\n        \"nota\": 4.5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/hA2ple9q4qnwxp3hKVNhroipsir.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 15,\n        \"nome\": \"John Wick: De Volta ao Jogo\",\n        \"genero\": \"Ação\",\n        \"ano\": 2014,\n        \"nota\": 4.1,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 16,\n        \"nome\": \"Duro de Matar\",\n        \"genero\": \"Ação\",\n        \"ano\": 1988,\n        \"nota\": 4.3,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/yFihWxQcmqcaBR31QM6Y8gT6aYV.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 17,\n        \"nome\": \"Gladiador\",\n        \"genero\": \"Ação\",\n        \"ano\": 2000,\n        \"nota\": 4.4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 18,\n        \"nome\": \"Os Vingadores\",\n        \"genero\": \"Ação\",\n        \"ano\": 2012,\n        \"nota\": 4.2,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 19,\n        \"nome\": \"Corra!\",\n        \"genero\": \"Terror\",\n        \"ano\": 2017,\n        \"nota\": 4.3,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/rkAkxQHaQzoTpYln0k8Y4xSCPRM.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 20,\n        \"nome\": \"Um Lugar Silencioso\",\n        \"genero\": \"Terror\",\n        \"ano\": 2018,\n        \"nota\": 4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/WicCF7lnDAqpxqe2MpkHQ2wJYIv.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 21,\n        \"nome\": \"Invocação do Mal\",\n        \"genero\": \"Terror\",\n        \"ano\": 2013,\n        \"nota\": 4.1,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/wVYREutTvI2tmxr6ujrHT704wGF.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 22,\n        \"nome\": \"Hereditário\",\n        \"genero\": \"Terror\",\n        \"ano\": 2018,\n        \"nota\": 4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/p81a0FTAqcEQGOuPiicOYXskzJ2.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 23,\n        \"nome\": \"It: A Coisa\",\n        \"genero\": \"Terror\",\n        \"ano\": 2017,\n        \"nota\": 4.2,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9E2y5Q7WlCVNEhP5GiVTjhEhx1o.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 24,\n        \"nome\": \"O Babadook\",\n        \"genero\": \"Terror\",\n        \"ano\": 2014,\n        \"nota\": 4.1,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/lbctonEnewCYZ4FYoTZhs8cidAl.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 25,\n        \"nome\": \"Toy Story\",\n        \"genero\": \"Animação\",\n        \"ano\": 1995,\n        \"nota\": 4.5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 26,\n        \"nome\": \"A Viagem de Chihiro\",\n        \"genero\": \"Animação\",\n        \"ano\": 2001,\n        \"nota\": 4.8,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 27,\n        \"nome\": \"Procurando Nemo\",\n        \"genero\": \"Animação\",\n        \"ano\": 2003,\n        \"nota\": 4.4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 28,\n        \"nome\": \"O Rei Leão\",\n        \"genero\": \"Animação\",\n        \"ano\": 1994,\n        \"nota\": 4.7,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 29,\n        \"nome\": \"Up: Altas Aventuras\",\n        \"genero\": \"Animação\",\n        \"ano\": 2009,\n        \"nota\": 4.6,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/vpbaStTMt8qqXaEgnOR3Es2MNcb.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 30,\n        \"nome\": \"Viva: A Vida é uma Festa\",\n        \"genero\": \"Animação\",\n        \"ano\": 2017,\n        \"nota\": 4.5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg\",\n        \"userRating\": null\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Filtro Ano",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  2010\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/movies/years",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"years"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "New Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "[\n  2010\n]",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/movies/years",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies",
+										"years"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 22:27:40 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    2019,\n    2018,\n    2017,\n    2016,\n    2015,\n    2014,\n    2013,\n    2012,\n    2010,\n    2009,\n    2008,\n    2003,\n    2001,\n    2000,\n    1999,\n    1995,\n    1994,\n    1993,\n    1988,\n    1972\n]"
+						}
+					]
+				},
+				{
+					"name": "Filtro Genero",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  \"string\"\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/movies/genres",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies",
+								"genres"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "New Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "[\n  \"string\"\n]",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/movies/genres",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies",
+										"genres"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 22:34:10 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    \"Animação\",\n    \"Ação\",\n    \"Drama\",\n    \"Ficção Científica\",\n    \"Terror\"\n]"
+						}
+					]
+				},
+				{
+					"name": "Busca filmes",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "[\n  {\n    \"id\": 1,\n    \"nome\": \"A Origem\",\n    \"genero\": \"Ficção Científica\",\n    \"ano\": 2010,\n    \"nota\": 4.8,\n    \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg\",\n    \"userRating\": 5\n  }\n]",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/movies",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"movies"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "New Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "[\n  {\n    \"id\": 1,\n    \"nome\": \"A Origem\",\n    \"genero\": \"Ficção Científica\",\n    \"ano\": 2010,\n    \"nota\": 4.8,\n    \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg\",\n    \"userRating\": 5\n  }\n]",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/movies",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"movies"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 22:37:46 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"nome\": \"A Origem\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2010,\n        \"nota\": 4.8,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg\",\n        \"userRating\": 4\n    },\n    {\n        \"id\": 2,\n        \"nome\": \"Matrix\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 1999,\n        \"nota\": 4.7,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 3,\n        \"nome\": \"Blade Runner 2049\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2017,\n        \"nota\": 4.3,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 4,\n        \"nome\": \"Interestelar\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2014,\n        \"nota\": 4.6,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 5,\n        \"nome\": \"A Chegada\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2016,\n        \"nota\": 4.2,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/yIksMUKrUibHHVkkcEDRZs83sSt.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 6,\n        \"nome\": \"Ex Machina: Instinto Artificial\",\n        \"genero\": \"Ficção Científica\",\n        \"ano\": 2015,\n        \"nota\": 4.1,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/btTdmkgIvOi0FFip1sPuZI2oQG6.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 7,\n        \"nome\": \"O Poderoso Chefão\",\n        \"genero\": \"Drama\",\n        \"ano\": 1972,\n        \"nota\": 5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/3bhkrj58Vtu7enYsRolD1fZdja1.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 8,\n        \"nome\": \"A Lista de Schindler\",\n        \"genero\": \"Drama\",\n        \"ano\": 1993,\n        \"nota\": 4.9,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg\",\n        \"userRating\": 4\n    },\n    {\n        \"id\": 9,\n        \"nome\": \"Forrest Gump: O Contador de Histórias\",\n        \"genero\": \"Drama\",\n        \"ano\": 1994,\n        \"nota\": 4.5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/saHP97rTPS5eLmrLQEcANmKrsFl.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 10,\n        \"nome\": \"Um Sonho de Liberdade\",\n        \"genero\": \"Drama\",\n        \"ano\": 1994,\n        \"nota\": 4.9,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 11,\n        \"nome\": \"Clube da Luta\",\n        \"genero\": \"Drama\",\n        \"ano\": 1999,\n        \"nota\": 4.4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 12,\n        \"nome\": \"Parasita\",\n        \"genero\": \"Drama\",\n        \"ano\": 2019,\n        \"nota\": 4.8,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 13,\n        \"nome\": \"Batman: O Cavaleiro das Trevas\",\n        \"genero\": \"Ação\",\n        \"ano\": 2008,\n        \"nota\": 4.9,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/qJ2tW6WMUDux911r6m7haRef0WH.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 14,\n        \"nome\": \"Mad Max: Estrada da Fúria\",\n        \"genero\": \"Ação\",\n        \"ano\": 2015,\n        \"nota\": 4.5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/hA2ple9q4qnwxp3hKVNhroipsir.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 15,\n        \"nome\": \"John Wick: De Volta ao Jogo\",\n        \"genero\": \"Ação\",\n        \"ano\": 2014,\n        \"nota\": 4.1,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 16,\n        \"nome\": \"Duro de Matar\",\n        \"genero\": \"Ação\",\n        \"ano\": 1988,\n        \"nota\": 4.3,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/yFihWxQcmqcaBR31QM6Y8gT6aYV.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 17,\n        \"nome\": \"Gladiador\",\n        \"genero\": \"Ação\",\n        \"ano\": 2000,\n        \"nota\": 4.4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/ty8TGRuvJLPUmAR1H1nRIsgwvim.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 18,\n        \"nome\": \"Os Vingadores\",\n        \"genero\": \"Ação\",\n        \"ano\": 2012,\n        \"nota\": 4.2,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 19,\n        \"nome\": \"Corra!\",\n        \"genero\": \"Terror\",\n        \"ano\": 2017,\n        \"nota\": 4.3,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/rkAkxQHaQzoTpYln0k8Y4xSCPRM.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 20,\n        \"nome\": \"Um Lugar Silencioso\",\n        \"genero\": \"Terror\",\n        \"ano\": 2018,\n        \"nota\": 4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/WicCF7lnDAqpxqe2MpkHQ2wJYIv.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 21,\n        \"nome\": \"Invocação do Mal\",\n        \"genero\": \"Terror\",\n        \"ano\": 2013,\n        \"nota\": 4.1,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/wVYREutTvI2tmxr6ujrHT704wGF.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 22,\n        \"nome\": \"Hereditário\",\n        \"genero\": \"Terror\",\n        \"ano\": 2018,\n        \"nota\": 4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/p81a0FTAqcEQGOuPiicOYXskzJ2.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 23,\n        \"nome\": \"It: A Coisa\",\n        \"genero\": \"Terror\",\n        \"ano\": 2017,\n        \"nota\": 4.2,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/9E2y5Q7WlCVNEhP5GiVTjhEhx1o.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 24,\n        \"nome\": \"O Babadook\",\n        \"genero\": \"Terror\",\n        \"ano\": 2014,\n        \"nota\": 4.1,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/lbctonEnewCYZ4FYoTZhs8cidAl.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 25,\n        \"nome\": \"Toy Story\",\n        \"genero\": \"Animação\",\n        \"ano\": 1995,\n        \"nota\": 4.5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 26,\n        \"nome\": \"A Viagem de Chihiro\",\n        \"genero\": \"Animação\",\n        \"ano\": 2001,\n        \"nota\": 4.8,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 27,\n        \"nome\": \"Procurando Nemo\",\n        \"genero\": \"Animação\",\n        \"ano\": 2003,\n        \"nota\": 4.4,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg\",\n        \"userRating\": 5\n    },\n    {\n        \"id\": 28,\n        \"nome\": \"O Rei Leão\",\n        \"genero\": \"Animação\",\n        \"ano\": 1994,\n        \"nota\": 4.7,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 29,\n        \"nome\": \"Up: Altas Aventuras\",\n        \"genero\": \"Animação\",\n        \"ano\": 2009,\n        \"nota\": 4.6,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/vpbaStTMt8qqXaEgnOR3Es2MNcb.jpg\",\n        \"userRating\": null\n    },\n    {\n        \"id\": 30,\n        \"nome\": \"Viva: A Vida é uma Festa\",\n        \"genero\": \"Animação\",\n        \"ano\": 2017,\n        \"nota\": 4.5,\n        \"posterUrl\": \"https://image.tmdb.org/t/p/w300/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg\",\n        \"userRating\": null\n    }\n]"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Ratings",
+			"item": [
+				{
+					"name": "Registrando Avaliacao",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"movieId\": 14,\n  \"rating\": 5\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/api/ratings",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"ratings"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "New Request",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"movieId\": 15,\n  \"rating\": 5\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/ratings",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"ratings"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain;charset=UTF-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "34"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 23:11:15 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "Avaliação registrada com sucesso"
+						}
+					]
+				},
+				{
+					"name": "Numero de Avaliações",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "2"
+						},
+						"url": {
+							"raw": "{{url}}/api/ratings/count",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"ratings",
+								"count"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "New Request",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "0"
+								},
+								"url": {
+									"raw": "{{url}}/api/ratings/count",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"ratings",
+										"count"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								},
+								{
+									"key": "Transfer-Encoding",
+									"value": "chunked"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 23:12:40 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "2"
+						}
+					]
+				},
+				{
+					"name": "Remover Avaliacao",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "string"
+						},
+						"url": {
+							"raw": "{{url}}/api/ratings",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"ratings"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "New Request",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "string"
+								},
+								"url": {
+									"raw": "{{url}}/api/ratings",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"ratings"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain;charset=UTF-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "37"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 23:15:49 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "Todas as avaliações foram removidas"
+						}
+					]
+				},
+				{
+					"name": "AvaliarDadosInvalidos",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"movieId\": 50,\n  \"rating\": 5\n}"
+						},
+						"url": {
+							"raw": "{{url}}/api/ratings",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"api",
+								"ratings"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Registrar Avaliação com dados invalidos",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"movieId\": 50000,\n  \"rating\": 5\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/api/ratings",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"ratings"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": null,
+							"header": [
+								{
+									"key": "Vary",
+									"value": "Origin"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Method"
+								},
+								{
+									"key": "Vary",
+									"value": "Access-Control-Request-Headers"
+								},
+								{
+									"key": "Content-Type",
+									"value": "text/plain;charset=UTF-8"
+								},
+								{
+									"key": "Content-Length",
+									"value": "34"
+								},
+								{
+									"key": "Date",
+									"value": "Sat, 13 Sep 2025 23:30:55 GMT"
+								},
+								{
+									"key": "Keep-Alive",
+									"value": "timeout=60"
+								},
+								{
+									"key": "Connection",
+									"value": "keep-alive"
+								}
+							],
+							"cookie": [],
+							"body": "Avaliação registrada com sucesso"
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "id",
+			"value": "1"
+		},
+		{
+			"key": "base_url",
+			"value": "https://template.postman-echo.com"
+		}
+	]
+}

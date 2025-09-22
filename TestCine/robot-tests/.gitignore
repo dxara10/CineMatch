@@ -1,0 +1,33 @@
+# Robot Framework
+results/
+*.log
+*.html
+*.xml
+log.html
+report.html
+output.xml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Selenium
+selenium-screenshot-*.png
+geckodriver.log
+chromedriver.log
